@@ -22,3 +22,6 @@ Edit the files, increment CACHE in service-worker.js (e.g. culture-clash-v2), an
 
 ## Local preview
 Open index.html after extraction to preview gameplay. Installation and service workers require HTTPS or localhost. No dependencies or build step.
+
+## Version 1.1 upgrade
+Upload all ten files to the existing repository root and commit together. Existing v1.0 installations may need to tap Update app once or close all app windows and reopen online. From v1.1 onward, checks run on launch, reconnect, foreground and every minute while open. Updates activate between rounds; offline devices update when next online and open. For future releases change the service worker cache version. Scores remain under the original storage key.
