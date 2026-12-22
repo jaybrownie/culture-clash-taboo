@@ -15,7 +15,7 @@
 - Desktop: use the browser's install icon or menu if supported.
 
 ## Update
-Edit the files, increment CACHE in service-worker.js (e.g. culture-clash-v2), and commit all changes together. Reopen the app online. When Update app appears, tap it between rounds. The app reloads and retains local progress. Keep the local storage KEY unchanged for compatible releases. The service worker removes obsolete caches. Offline devices cannot receive updates until connected.
+Edit the files, increment CACHE in service-worker.js within the taboo-pwa- namespace (e.g. taboo-pwa-v1.3), and commit all changes together. Reopen the app online. Updates apply automatically between rounds. The app reloads and retains local progress. Keep the local storage KEY unchanged for compatible releases. The service worker removes only obsolete Taboo caches. Offline devices cannot receive updates until connected.
 
 ## Troubleshooting
 404: confirm index.html is at the root and Pages deployment succeeded in Actions. Offline setup failure: verify HTTPS and all files are uploaded with exact filenames. If installation is unavailable, use the browser menu or play in the browser. Clearing site data deletes saved scores. Private browsing may restrict storage. GitHub Pages free public hosting is subject to GitHub terms and limits; source code is public.
@@ -25,3 +25,9 @@ Open index.html after extraction to preview gameplay. Installation and service w
 
 ## Version 1.1 upgrade
 Upload all ten files to the existing repository root and commit together. Existing v1.0 installations may need to tap Update app once or close all app windows and reopen online. From v1.1 onward, checks run on launch, reconnect, foreground and every minute while open. Updates activate between rounds; offline devices update when next online and open. For future releases change the service worker cache version. Scores remain under the original storage key.
+
+## Version 1.2
+- Recover older or incomplete saved games without hanging on the loading screen; retain compatible team names, scores, cards and settings.
+- Use a Taboo-only offline cache so that updating this game does not delete the Culture Clash Charades cache on the same GitHub Pages domain.
+- Show usable-game and offline-preparation status separately. Detect subsequent worker updates even when the page started without a service worker, and defer refresh until an active round ends.
+- The original storage key and 100-card bank are unchanged. Reopen online once to receive the updated offline files; device storage remains local.
