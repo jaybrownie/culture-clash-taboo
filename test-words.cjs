@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict'), fs=require('node:fs'),vm=require('node:vm');
+const bank=vm.runInNewContext(fs.readFileSync('cards.js','utf8')+'\nBANK');
+const a=fs.readFileSync('app.js','utf8');
+const part=a.slice(a.indexOf('const singleWord='),a.indexOf("if(typeof BANK"));
+const validate=vm.runInNewContext(part+'\nvalidBank',{labels:{J:'Jamaican',A:'American',W:'Workplace',M:'Mixed'}});
+assert(validate(bank));assert.equal(bank.length,100);
+assert.deepEqual(JSON.parse(JSON.stringify(bank.reduce((counts,c)=>(counts[c[0]]=(counts[c[0]]||0)+1,counts),{}))),{J:30,A:30,W:20,M:20});
+assert.equal(bank.flatMap(c=>c[2]).length,500);
+assert(!validate([['J','Two words',['A','B','C','D','E']]]));
+assert(!validate([['J','Word',['A','B','C','D','Two words']]]));
+assert(!validate([['J','Word',['A','B','C','D','Word']]]));
+assert(fs.readFileSync('index.html','utf8').includes('v1.3'));
+assert(fs.readFileSync('service-worker.js','utf8').includes('taboo-pwa-v1.3'));
+console.log('PASS: 100 unique single-word targets and 500 single-word forbidden clues; four categories; bank validation; version and cache.');
