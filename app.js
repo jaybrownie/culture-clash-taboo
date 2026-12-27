@@ -1,7 +1,9 @@
 'use strict';
 (function(){
 const $=id=>document.getElementById(id),KEY='culture-clash-v1',labels={J:'Jamaican',A:'American',W:'Workplace',M:'Mixed'};const fresh=()=>({names:['Team Jamaica','Team USA'],scores:[0,0],team:0,round:1,used:[],filter:'All',duration:60,active:false,deadline:0,current:null,stats:[0,0,0],message:'Ready to play',goal:30,sound:true,first:'0',winner:null,lastTeam:null});
-if(typeof BANK==='undefined'||!Array.isArray(BANK)||!BANK.length){$('notice').textContent='Card pack could not load. Reopen the game online to recover.';return;}
+const singleWord=w=>typeof w==='string'&&/^\p{L}+$/u.test(w);
+const validBank=bank=>Array.isArray(bank)&&bank.length>0&&new Set(bank.map(c=>Array.isArray(c)&&typeof c[1]==='string'?c[1].toLowerCase():null)).size===bank.length&&bank.every(c=>Array.isArray(c)&&Object.hasOwn(labels,c[0])&&singleWord(c[1])&&Array.isArray(c[2])&&c[2].length===5&&c[2].every(singleWord)&&new Set(c[2].map(w=>w.toLowerCase())).size===5&&!c[2].some(w=>w.toLowerCase()===c[1].toLowerCase()));
+if(typeof BANK==='undefined'||!validBank(BANK)){$('notice').textContent='Card pack could not load. Reopen the game online to recover.';return;}
 const validCard=n=>Number.isInteger(n)&&n>=0&&n<BANK.length;
 const safeInteger=(n,fallback)=>Number.isSafeInteger(n)?n:fallback;
 function restoreState(){
@@ -55,7 +57,7 @@ let promptEvent;window.addEventListener('beforeinstallprompt',e=>{e.preventDefau
    offer();
   });}
   offer();monitor();reg.addEventListener('updatefound',monitor);
-  sw.ready.then(()=>{if(!pendingReg&&!refreshPending)notice('Offline ready · v1.2 · progress saved');});
+  sw.ready.then(()=>{if(!pendingReg&&!refreshPending)notice('Offline ready · v1.3 · progress saved');});
   const check=()=>{if(navigator.onLine)reg.update().catch(()=>{});offer();};
   check();window.addEventListener('online',check);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,60000);
  }).catch(()=>notice('Game ready · offline setup failed. Reopen online to retry.'));
