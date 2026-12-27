@@ -31,3 +31,8 @@ Upload all ten files to the existing repository root and commit together. Existi
 - Use a Taboo-only offline cache so that updating this game does not delete the Culture Clash Charades cache on the same GitHub Pages domain.
 - Show usable-game and offline-preparation status separately. Detect subsequent worker updates even when the page started without a service worker, and defer refresh until an active round ends.
 - The original storage key and 100-card bank are unchanged. Reopen online once to receive the updated offline files; device storage remains local.
+
+## Version 1.3 — Single-word decks
+- Every one of the 100 targets and all five forbidden clues per card are individual words, with no phrases, across all four categories. Single-word names and cultural terms remain.
+- Card indices, storage key, team names, settings, scores and no-repeat bookkeeping remain compatible with earlier releases. Existing used card slots stay used until a reset. Updates activate between rounds when possible.
+- `node test-words.cjs` verifies category counts, single words, unique targets and five distinct clues per card, and cache/version consistency. Real-device update and offline testing are not yet verified.
